@@ -6,30 +6,30 @@ const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 
 /* ---------- Data ---------- */
 const PLAY=[
- ['images/onedata.png','AI faces landing page','Web'],
- ['videos/vid2.mp4','Buy Me a Coffee shop landing page','Motion'],
- ['images/3.png','Challenge app login','Mobile'],
- ['videos/vid1.mp4','Buy Me a Coffee donation widget','Motion'],
- ['images/4.png','Buy Me a Coffee podcast feature','Web'],
- ['images/2.png','Staycation website concept','Web'],
- ['images/5.png','1-on-1 landing page','Web'],
- ['videos/vid3.mp4','Notification interaction','Motion'],
- ['images/6.png','Dentsoft medical admin dashboard','Dashboard'],
- ['images/7.png','Internal notification banners','Web'],
- ['images/8.png','Pixel creative agency','Web'],
- ['images/9.png','Hip Pip — challenge app','Mobile'],
- ['images/10.png','Revamped checkout page','Web'],
- ['videos/vid9.mp4','More option','Motion'],
- ['images/12.png','Sidebar for item purchase details','Web'],
- ['videos/vid4.mp4','Revamped mobile application','Motion'],
- ['images/11.png','Shop discount feature','Web'],
- ['videos/vid8.mp4','Emails','Motion'],
- ['images/15.png','Dentsoft medical app UI elements','Dashboard'],
- ['images/14.png','Cake shop landing page','Web'],
- ['videos/vid5.mp4','Bio.Link PRO screens','Motion'],
- ['images/13.png','Shop detailed view','Web'],
- ['videos/vid7.mp4','Features of Buy Me a Coffee','Motion'],
- ['videos/vid6.mp4','1-on-1 landing page Figma prototype','Motion']
+ ['images/web/onedata.webp','AI faces landing page','Web'],
+ ['videos/web/vid2.mp4','Buy Me a Coffee shop landing page','Motion'],
+ ['images/web/3.webp','Challenge app login','Mobile'],
+ ['videos/web/vid1.mp4','Buy Me a Coffee donation widget','Motion'],
+ ['images/web/4.webp','Buy Me a Coffee podcast feature','Web'],
+ ['images/web/2.webp','Staycation website concept','Web'],
+ ['images/web/5.webp','1-on-1 landing page','Web'],
+ ['videos/web/vid3.mp4','Notification interaction','Motion'],
+ ['images/web/6.webp','Dentsoft medical admin dashboard','Dashboard'],
+ ['images/web/7.webp','Internal notification banners','Web'],
+ ['images/web/8.webp','Pixel creative agency','Web'],
+ ['images/web/9.webp','Hip Pip — challenge app','Mobile'],
+ ['images/web/10.webp','Revamped checkout page','Web'],
+ ['videos/web/vid9.mp4','More option','Motion'],
+ ['images/web/12.webp','Sidebar for item purchase details','Web'],
+ ['videos/web/vid4.mp4','Revamped mobile application','Motion'],
+ ['images/web/11.webp','Shop discount feature','Web'],
+ ['videos/web/vid8.mp4','Emails','Motion'],
+ ['images/web/15.webp','Dentsoft medical app UI elements','Dashboard'],
+ ['images/web/14.webp','Cake shop landing page','Web'],
+ ['videos/web/vid5.mp4','Bio.Link PRO screens','Motion'],
+ ['images/web/13.webp','Shop detailed view','Web'],
+ ['videos/web/vid7.mp4','Features of Buy Me a Coffee','Motion'],
+ ['videos/web/vid6.mp4','1-on-1 landing page Figma prototype','Motion']
 ];
 
 const CASES={
@@ -45,42 +45,42 @@ const CASES={
   ]
  },
  bmc:{
-  next:'shop', title:'Buy Me a Coffee — Mobile App', kicker:'UX/UI Design · Design system', thumb:'images/b.png',
+  next:'shop', title:'Buy Me a Coffee — Mobile App', kicker:'UX/UI Design · Design system', thumb:'images/web/b.webp',
   meta:[['Role','Lead Product Designer'],['When','2022 – 2024'],['Focus','Mobile app, design system'],['Platforms','iOS, Android']],
   stats:[['9M → 32M','daily user engagement'],['+60%','engagement from user studies and personas'],['30+','features launched in 24 months']],
   blocks:[
-   {m:[['images/b.png',1]]},
+   {m:[['images/web/b.webp',1]]},
    {h:'Goal',lead:'BMAC’s mobile application faced usability and design challenges that hindered the user experience and could limit its potential for growth.',p:'These included navigation issues, inconsistent design elements, and limited functionality compared to the web version. Users struggled to explore content, make donations and interact with creators seamlessly.'},
-   {h:'Process',p:'A preliminary wireframe was sketched out using Mockflow, then refined through user studies and personas distilled from 100+ hours of research into a unified product vision.',m:[['images/b1.png',1]]},
-   {h:'Challenges',list:[['Cross-platform development','Creating a cohesive user experience across both Android and iOS.'],['Feature integration','Embedding the unique features of Buy Me a Coffee in a mobile interface without compromising user-friendliness.'],['White-label customization','Designing a system that adapts to various brand identities without losing the core functionality and feel of the app.']],m:[['images/b2.png'],['images/b3.png'],['images/b4.png'],['images/b5.png']]},
-   {h:'Solution',list:[['Unified design system','Built from 0 to 1 to keep visuals and interactions consistent across platforms while allowing branding variations. It cut development time by 50% and improved collaboration by 85%.'],['Feature-first approach','User-centric features first, so the core essence of Buy Me a Coffee is evident in every interaction.'],['Seamless switching','Supporters and creators use the app with a simple switch, removing the need for two separate applications.']],m:[['videos/vid4.mp4',1]]},
+   {h:'Process',p:'A preliminary wireframe was sketched out using Mockflow, then refined through user studies and personas distilled from 100+ hours of research into a unified product vision.',m:[['images/web/b1.webp',1]]},
+   {h:'Challenges',list:[['Cross-platform development','Creating a cohesive user experience across both Android and iOS.'],['Feature integration','Embedding the unique features of Buy Me a Coffee in a mobile interface without compromising user-friendliness.'],['White-label customization','Designing a system that adapts to various brand identities without losing the core functionality and feel of the app.']],m:[['images/web/b2.webp'],['images/web/b3.webp'],['images/web/b4.webp'],['images/web/b5.webp']]},
+   {h:'Solution',list:[['Unified design system','Built from 0 to 1 to keep visuals and interactions consistent across platforms while allowing branding variations. It cut development time by 50% and improved collaboration by 85%.'],['Feature-first approach','User-centric features first, so the core essence of Buy Me a Coffee is evident in every interaction.'],['Seamless switching','Supporters and creators use the app with a simple switch, removing the need for two separate applications.']],m:[['videos/web/vid4.mp4',1]]},
    {h:'My role',lead:'I prioritized a cleaner, more intuitive interface with better accessibility and responsiveness.',p:'I optimized navigation for key features, streamlined payments to offer more options and faster transactions, and integrated messaging and community tools to improve interaction between creators and supporters. The redesign also includes stronger security and improved privacy controls to protect user data.'}
   ]
  },
  shop:{
-  next:'bio', title:'Buy Me a Coffee — Shop', kicker:'UX/UI Design · Brainstorming', thumb:'images/s.png',
+  next:'bio', title:'Buy Me a Coffee — Shop', kicker:'UX/UI Design · Brainstorming', thumb:'images/web/s.webp',
   meta:[['Role','Lead Product Designer'],['When','2022 – 2024'],['Focus','E-commerce, checkout, discounts'],['Platform','Web']],
   stats:[['100+','hours of user research distilled'],['PWYW','users’ most loved feature'],['1','checkout flow, simplified']],
   blocks:[
-   {m:[['images/s.png',1]]},
+   {m:[['images/web/s.webp',1]]},
    {h:'Goal',lead:'The Shop lets creators sell digital products like e-books and music directly to supporters.',p:'It is user-friendly, supports various file formats, integrates with Buy Me a Coffee, and offers customizable listings, flexible pricing, instant payments and sales tracking.'},
-   {h:'User research',p:'The user research process shaped the shop experience, from how creators list products to how supporters check out.',m:[['images/s0.png'],['images/s0.1.png'],['images/s0.2.png'],['images/s1.png']]},
-   {h:'What the Shop offers',list:[['Customization','Creators can sell e-books, guides, templates, music, videos and presets in common formats such as PDF, MP3, MP4 and ZIP, with detailed listings, images and flexible pricing.'],['Payment and delivery','Payments are processed instantly so funds reach creators immediately, and shipping can be enabled by country to manage deliveries by buyer location.'],['Analytics and support','Sales tracking tools help creators monitor product performance and customer behaviour, backed by customer support for creators and buyers.']],m:[['images/s4.png',1],['images/s2.png']]},
+   {h:'User research',p:'The user research process shaped the shop experience, from how creators list products to how supporters check out.',m:[['images/web/s0.webp'],['images/web/s0.1.webp'],['images/web/s0.2.webp'],['images/web/s1.webp']]},
+   {h:'What the Shop offers',list:[['Customization','Creators can sell e-books, guides, templates, music, videos and presets in common formats such as PDF, MP3, MP4 and ZIP, with detailed listings, images and flexible pricing.'],['Payment and delivery','Payments are processed instantly so funds reach creators immediately, and shipping can be enabled by country to manage deliveries by buyer location.'],['Analytics and support','Sales tracking tools help creators monitor product performance and customer behaviour, backed by customer support for creators and buyers.']],m:[['images/web/s4.webp',1],['images/web/s2.webp']]},
    {h:'Most loved feature',lead:'Pay what you want (PWYW) lets supporters choose the amount they pay.',p:'It fosters generosity, lets supporters contribute according to their means and appreciation for the creator’s work, and encourages a closer connection between creators and their audience.'},
-   {h:'Discount feature',lead:'Creators can create and distribute discounts on products or memberships.',p:'They can set specific discount codes or apply automatic discounts for certain products or membership tiers, customized by percentage or fixed amount. This helps run promotions, reward loyal supporters and attract new patrons.',m:[['images/s3.png']]},
+   {h:'Discount feature',lead:'Creators can create and distribute discounts on products or memberships.',p:'They can set specific discount codes or apply automatic discounts for certain products or membership tiers, customized by percentage or fixed amount. This helps run promotions, reward loyal supporters and attract new patrons.',m:[['images/web/s3.webp']]},
    {h:'My role',lead:'I refined the checkout process, highlighted the shopping cart and enabled discounts for "pay what you want" purchases.',p:'The focus was an intuitive interface that improves navigation and the overall shopping experience, streamlining transactions and increasing user satisfaction on the platform.'}
   ]
  },
  bio:{
-  next:'archer', title:'Bio.Link', kicker:'UX/UI Design · Product design', thumb:'images/L.png',
+  next:'archer', title:'Bio.Link', kicker:'UX/UI Design · Product design', thumb:'images/web/L.webp',
   meta:[['Role','User Interface Designer'],['When','2022 (Part-time)'],['Focus','Dashboard, themes, mobile app'],['Users','10M+ loved by']],
   stats:[['10+','streamlined themes introduced'],['10M+','users loving the product'],['Pro','subscription designed & launched']],
   blocks:[
-   {m:[['images/L.png',1]]},
+   {m:[['images/web/L.webp',1]]},
    {h:'Goal',lead:'Provide a streamlined digital presence where users consolidate all their links in one easily accessible place.',p:'The product allows seamless hosting on custom domains and publishing of newsletters and articles.'},
-   {h:'Details',list:[['Link consolidation','Aggregate all your online links into a single, customizable URL for easy sharing and management.'],['User-friendly interface','A simple, intuitive interface designed for users of all tech levels.'],['Custom domains','Host your Bio.Link page on your own domain for a personalized, professional presence.'],['Analytics','Track page performance with integrated analytics to understand visitor behaviour and engagement.']],m:[['videos/vid10.mp4',1]]},
-   {h:'More features',list:[['Social media integration','Integrate your social profiles for a comprehensive view of your online presence.'],['Customization options','Personalize your page with design and layout options to match your brand or style.'],['Security and privacy','Robust security features to keep data safe and control the privacy of your content.']],m:[['videos/vid11.mp4',1]]},
-   {h:'My role',lead:'I revamped the admin dashboard, introduced 10+ streamlined themes, led the launch of a Pro subscription and overhauled the mobile app.',p:'The dashboard revamp boosted engagement within a year, the Pro subscription for the free tier targeted revenue growth, and the mobile overhaul reinforced the brand identity.',m:[['images/L1.png'],['videos/vid5.mp4']]}
+   {h:'Details',list:[['Link consolidation','Aggregate all your online links into a single, customizable URL for easy sharing and management.'],['User-friendly interface','A simple, intuitive interface designed for users of all tech levels.'],['Custom domains','Host your Bio.Link page on your own domain for a personalized, professional presence.'],['Analytics','Track page performance with integrated analytics to understand visitor behaviour and engagement.']],m:[['videos/web/vid10.mp4',1]]},
+   {h:'More features',list:[['Social media integration','Integrate your social profiles for a comprehensive view of your online presence.'],['Customization options','Personalize your page with design and layout options to match your brand or style.'],['Security and privacy','Robust security features to keep data safe and control the privacy of your content.']],m:[['videos/web/vid11.mp4',1]]},
+   {h:'My role',lead:'I revamped the admin dashboard, introduced 10+ streamlined themes, led the launch of a Pro subscription and overhauled the mobile app.',p:'The dashboard revamp boosted engagement within a year, the Pro subscription for the free tier targeted revenue growth, and the mobile overhaul reinforced the brand identity.',m:[['images/web/L1.webp'],['videos/web/vid5.mp4']]}
   ]
  }
 };
@@ -96,7 +96,7 @@ const SKILLS=['Figma','UI Design','UX Design','Design Systems','User Research','
 
 /* ---------- Helpers ---------- */
 const isVid=s=>/\.mp4$/.test(s);
-const media=(src,alt='',eager)=>isVid(src)?`<video data-src="${src}" muted loop playsinline preload="none"></video>`:`<img src="${src}" alt="${alt}" loading="${eager?'eager':'lazy'}" decoding="async">`;
+const media=(src,alt='',eager)=>isVid(src)?`<video data-src="${src}" poster="${src.replace(/\.mp4$/,'.jpg')}" muted loop playsinline preload="none"></video>`:`<img src="${src}" alt="${alt}" loading="${eager?'eager':'lazy'}" decoding="async">`;
 
 /* ---------- Headline word reveal ---------- */
 const h=$('#headline');
@@ -237,7 +237,7 @@ $('#sheetClose').addEventListener('click',closeCase);
 const lb=$('#lightbox'), stage=$('#lbStage'), cap=$('#lbCap'); let li=0;
 function showLb(){
   const [src,t]=PLAY[li];
-  stage.innerHTML=isVid(src)?`<video src="${src}" autoplay muted loop playsinline controls></video>`:`<img src="${src}" alt="${t}">`;
+  stage.innerHTML=isVid(src)?`<video src="${src}" poster="${src.replace(/\.mp4$/,'.jpg')}" autoplay muted loop playsinline controls></video>`:`<img src="${src}" alt="${t}">`;
   cap.textContent=`${t}  ·  ${li+1} / ${PLAY.length}`;
 }
 function openLb(i){li=i;showLb();lb.classList.add('on');lb.setAttribute('aria-hidden','false');document.body.classList.add('lock')}
