@@ -34,15 +34,18 @@ const PLAY=[
 
 const CASES={
  archer:{
-  next:'bmc', title:'Archer IRM', kicker:'Website · Trantor Technologies', thumb:'',
+  next:'ngd', title:'Archer IRM', kicker:'Website · Trantor Technologies', thumb:'', page:'archer-irm-case-study.html',
   meta:[['Role','Senior UI/UX Designer'],['Company','Trantor Technologies (outsourced to Archer IRM)'],['When','Jul 2024 – Present'],['Scope','Website design, WordPress & Wix build']],
-  stats:[['66%','sales growth, up from 30%, according to the growth team'],['0 → 1','website designed and launched'],['2','platforms: WordPress & Wix']],
+  stats:[['66%','sales growth over 2 years, up from 30%, according to the growth team'],['0 → 1','website designed and launched'],['2','platforms: WordPress & Wix']],
   blocks:[
    {h:'Goal',lead:'Give Archer IRM, a leading integrated risk management software company, a website that makes complex enterprise risk solutions easy to understand and easy to act on.',p:'I joined as an outsourced design partner through Trantor Technologies, working remotely with Archer’s marketing and development teams.'},
    {h:'Challenge',list:[['Complex subject matter','Integrated risk management is dense. Pages had to explain it clearly without overwhelming visitors.'],['Two platforms','The website had to be implemented in both WordPress and Wix while staying visually consistent.'],['Growth targets','Design decisions needed to support the sales goals tracked by the growth team.']]},
    {h:'Approach',list:[['Design from scratch','Page layouts, reusable components and responsive templates built for the Archer brand.'],['Build in WordPress & Wix','Designs implemented directly on both platforms so marketing can keep iterating without developer bottlenecks.'],['Concept to production','Regular collaboration with marketing and development to move designs live.']]},
-   {h:'Outcome',lead:'According to the growth team, sales growth increased from 30% to 66% after the new website launched.',p:'The site gave Archer a clearer story, reusable building blocks and a platform their teams can update themselves.'}
+   {h:'Outcome',lead:'According to the growth team, sales growth increased from 30% to 66% over the 2 years after the new website launched.',p:'The site gave Archer a clearer story, reusable building blocks and a platform their teams can update themselves.'}
   ]
+ },
+ ngd:{
+  next:'bmc', title:'Archer IRM — Next-Gen Dashboard', kicker:'Enterprise product UX · Team project', thumb:'images/ngd/dashboard-screen.webp', page:'ngd-case-study.html'
  },
  bmc:{
   next:'shop', title:'Buy Me a Coffee — Mobile App', kicker:'UX/UI Design · Design system', thumb:'images/web/b.webp',
@@ -84,10 +87,10 @@ const CASES={
   ]
  }
 };
-const CASE_ORDER=['archer','bmc','shop','bio'];
+const CASE_ORDER=['archer','ngd','bmc','shop','bio'];
 
 const XP=[
- ['Trantor Technologies','Senior UI/UX Designer · Remote','Jul 2024 – Now',['Outsourced design partner for Archer IRM, focused on its website.','Designed the website from scratch and implemented it in WordPress and Wix; sales growth rose from 30% to 66%, according to the growth team.','Built layouts and reusable components with Archer’s marketing and development teams.'],'archer'],
+ ['Trantor Technologies','Senior UI/UX Designer · Remote','Jul 2024 – Now',['Outsourced design partner for Archer IRM, focused on its website.','Designed the website from scratch and implemented it in WordPress and Wix; sales growth rose from 30% to 66% over 2 years, according to the growth team.','Built layouts and reusable components with Archer’s marketing and development teams.'],'archer'],
  ['Buy Me a Coffee','Lead Product Designer · Remote','2022 – 2024',['Established a design system from scratch; adoption by marketing and web teams improved consistency in handoff and async collaboration by 50%.','Launched 30+ features in 24 months from 100+ hours of user research.','Boosted engagement 60% through user studies and personas.'],'bmc'],
  ['Bio.Link','User Interface Designer · Part-time','2022',['Revamped the admin dashboard and introduced 10+ themes.','Led the launch of a Pro subscription.','Overhauled the mobile app.'],'bio'],
  ['Riafy Technologies','UI/UX Designer','2020 – 2022',['Curated an internal style compendium across web, mobile and CRM platforms.','Ran interviews, surveys and usability testing to validate design decisions.'],null]
@@ -209,7 +212,9 @@ function blockHTML(b,title){
   return h;
 }
 function openCase(id){
-  const c=CASES[id]; if(!c) return; openId=id; lastFocus=document.activeElement;
+  const c=CASES[id]; if(!c) return;
+  if(c.page){ location.href=c.page; return; }
+  openId=id; lastFocus=document.activeElement;
   const nx=CASES[c.next];
   body.innerHTML=`
    <div class="cs-hero"><small>${c.kicker}</small><h2>${c.title}</h2>

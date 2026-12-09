@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archer IRM Next-Gen Dashboard case study — Kishore Joseph</title>
+<meta name="description" content="Team case study: redesigning the Archer IRM dashboard into a tiered, customisable and accessible decision tool. Kishore Joseph worked on it as part of the design team, doing UX research and UI design.">
+<link rel="icon" href="images/fav.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#000;--mute:#666;--soft:#a3a3a3;--card:#f6f6f6;--line:#e6e6e6;--r:16px;--gap:8px;--ease:cubic-bezier(.22,.8,.2,1);--accent:#0b2a6f;--pink:#e5317a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',-apple-system,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:#000;color:#fff}
+.progress{position:fixed;left:0;top:0;height:2px;width:0;background:#000;z-index:100}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;font-size:13px;font-weight:500;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.scrolled{border-color:var(--line)}
+.nav a{text-decoration:none}
+.nav .links{display:flex;gap:16px}
+.nav .links a:hover,.nav .back:hover{text-decoration:underline;text-underline-offset:3px}
+
+.wrap{max-width:1240px;margin:0 auto;padding-left:20px;padding-right:20px}
+section{padding:clamp(56px,8vw,110px) 0 0}
+
+/* hero */
+.hero{padding-top:clamp(110px,14vw,170px)}
+.kicker{font-size:13px;color:var(--mute);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--pink);display:inline-block}
+.hero h1{font-size:clamp(38px,7vw,96px);font-weight:600;letter-spacing:-.05em;line-height:.98;margin:16px 0 26px;max-width:15ch}
+.hero .lede{font-size:clamp(18px,2vw,24px);line-height:1.4;letter-spacing:-.015em;max-width:780px;color:#222}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;border-top:1px solid var(--line);margin-top:40px;padding-top:16px}
+.meta span{display:block;color:var(--soft);font-size:12px}
+.meta b{font-weight:500;font-size:14px}
+.cover{margin-top:40px;border-radius:var(--r);overflow:hidden;background:linear-gradient(135deg,#eaf4fd,#d6ebfb);padding:clamp(14px,3vw,40px)}
+.cover img{border-radius:10px;box-shadow:0 20px 60px rgba(11,42,111,.18)}
+
+/* text blocks */
+.label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:12px}
+.split{display:grid;grid-template-columns:1fr 1.6fr;gap:40px}
+.split h2,.h2{font-size:clamp(28px,4vw,52px);font-weight:600;letter-spacing:-.04em;line-height:1.02}
+.big{font-size:clamp(18px,2vw,25px);line-height:1.4;letter-spacing:-.015em;font-weight:500}
+.body p+p,.big+p{margin-top:14px}
+.body p,.muted{color:#444}
+.muted{color:var(--mute)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);margin-top:28px}
+.stat{background:var(--card);border-radius:var(--r);padding:26px 22px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between}
+.stat.dark{background:#000;color:#fff}
+.stat b{font-size:clamp(40px,5vw,68px);font-weight:600;letter-spacing:-.05em;line-height:1}
+.stat span{font-size:13.5px;color:var(--mute);margin-top:14px}
+.stat.dark span{color:#bbb}
+
+/* challenge questions */
+.qs{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin-top:28px}
+.q{background:var(--card);border-radius:var(--r);padding:24px}
+.q small{font-size:12px;color:var(--soft);font-weight:600}
+.q h3{font-size:18px;letter-spacing:-.02em;line-height:1.3;margin:8px 0 10px}
+.q p{font-size:14px;color:var(--mute)}
+
+/* process */
+.step{display:grid;grid-template-columns:120px 1fr;gap:28px;padding:44px 0;border-top:1px solid var(--line)}
+.step:first-of-type{border-top:0}
+.step .n{font-size:clamp(40px,5vw,64px);font-weight:600;letter-spacing:-.05em;line-height:1;color:#d4d4d4}
+.step h3{font-size:clamp(22px,2.6vw,32px);letter-spacing:-.03em;line-height:1.1;margin-bottom:12px}
+.step .body{max-width:760px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.chips span{font-size:12.5px;background:var(--card);border-radius:999px;padding:6px 12px}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);margin-top:20px}
+.col{background:var(--card);border-radius:12px;padding:16px}
+.col b{display:block;font-size:13.5px;margin-bottom:6px}
+.col ul{list-style:none;font-size:13px;color:var(--mute)}
+.col li+li{margin-top:4px}
+.list{list-style:none;margin-top:16px;border-top:1px solid var(--line)}
+.list li{display:grid;grid-template-columns:200px 1fr;gap:18px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.list li b{font-weight:600}
+.list li span{color:var(--mute)}
+
+/* figures */
+figure{margin-top:24px}
+figure .frame{background:var(--card);border-radius:var(--r);padding:clamp(10px,2vw,24px);overflow:hidden}
+figure img{border-radius:8px;cursor:zoom-in;width:100%}
+figcaption{font-size:12.5px;color:var(--mute);margin-top:10px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin-top:24px}
+.ba figure{margin-top:0}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:#fff;margin-bottom:10px}
+.tag.after{background:#000;color:#fff}
+
+/* decisions */
+.decisions{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--gap);margin-top:28px}
+.dec{border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.dec h3{font-size:18px;letter-spacing:-.02em;margin-bottom:10px}
+.dec p{font-size:14px;color:#444}
+.dec .why{margin-top:12px;font-size:13px;color:var(--mute);border-top:1px dashed var(--line);padding-top:10px}
+.dec .why b{color:#000;font-weight:600}
+
+/* results */
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin-top:28px}
+.res{background:var(--card);border-radius:var(--r);padding:24px}
+.res b{display:block;font-size:17px;letter-spacing:-.02em;margin-bottom:8px}
+.res p{font-size:14px;color:var(--mute)}
+
+/* placeholder for the owner to fill in (remove class when done) */
+.todo{background:#fff3b0;border:1px dashed #d4a800;border-radius:6px;padding:1px 6px;font-size:.9em;color:#5c4a00}
+.todo-box{background:#fffbe6;border:1px dashed #d4a800;border-radius:var(--r);padding:20px;margin-top:var(--gap);color:#5c4a00;font-size:14px}
+.todo-box b{display:block;margin-bottom:6px}
+
+/* learnings */
+.learn{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:28px}
+.learn b{display:block;font-size:18px;letter-spacing:-.02em;margin-bottom:8px}
+.learn p{font-size:14px;color:#444}
+
+/* end */
+.end{margin:clamp(70px,9vw,120px) 0 8px;background:#000;color:#fff;border-radius:var(--r);padding:clamp(28px,5vw,60px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.end h2{font-size:clamp(30px,5vw,64px);font-weight:600;letter-spacing:-.045em;line-height:1}
+.end .btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;font-weight:500;padding:12px 18px;border-radius:999px;background:#fff;color:#000}
+.btn.ghost{background:transparent;color:#fff;border:1px solid #444}
+.foot{display:flex;justify-content:space-between;padding:18px 0 14px;font-size:12px;color:var(--mute);gap:14px;flex-wrap:wrap}
+.foot a{text-decoration:none}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;padding:4vw;opacity:0;pointer-events:none;transition:opacity .3s}
+.lb.on{opacity:1;pointer-events:auto}
+.lb img{max-width:100%;max-height:88vh;border-radius:8px;cursor:zoom-out}
+.lb button{position:absolute;top:14px;right:16px;color:#fff;font-size:14px}
+body.lock{overflow:hidden}
+
+/* responsive */
+@media (max-width:1000px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .cols{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:760px){
+  body{font-size:14.5px}
+  .wrap{padding-left:14px;padding-right:14px}
+  .hero{padding-top:84px}
+  .nav .links a:not(.keep){display:none}
+  .meta{grid-template-columns:repeat(2,1fr)}
+  .split{grid-template-columns:1fr;gap:16px}
+  .qs,.results,.learn,.decisions{grid-template-columns:1fr}
+  .step{grid-template-columns:1fr;gap:10px;padding:34px 0}
+  .ba{grid-template-columns:1fr}
+  .list li{grid-template-columns:1fr;gap:2px}
+  .stat{min-height:150px}
+}
+@media (max-width:420px){.stats,.cols{grid-template-columns:1fr}}
+
+/* NGD page additions */
+.cover.ngd{background:linear-gradient(135deg,#eef0fb,#dfe3f7)}
+.cover.ngd img{box-shadow:0 20px 60px rgba(40,50,120,.18)}
+.team-note{display:flex;gap:12px;align-items:flex-start;margin-top:22px;font-size:13.5px;color:var(--mute);max-width:780px}
+.team-note i{flex:0 0 7px;height:7px;border-radius:50%;background:#000;margin-top:8px}
+.g3{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:var(--gap);margin-top:24px}
+.g3 figure{margin-top:0}
+.tiers{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--gap);margin-top:20px}
+.tier{background:var(--card);border-radius:var(--r);padding:24px;position:relative;overflow:hidden}
+.tier small{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.tier h4{font-size:22px;letter-spacing:-.03em;margin:6px 0 8px}
+.tier p{font-size:14px;color:var(--mute);max-width:40ch}
+.tier.dark{background:#000;color:#fff}.tier.dark p{color:#bbb}
+.mine{margin-top:14px;font-size:13.5px}
+.mine b{font-weight:600}
+.pair{display:grid;grid-template-columns:1.6fr 1fr;gap:var(--gap);margin-top:24px;align-items:stretch}
+.pair figure{margin-top:0}
+.pair .frame{height:100%;display:flex;align-items:center;justify-content:center}
+figure .frame.narrow img{max-width:640px;margin:0 auto}
+@media (max-width:760px){.g3,.tiers,.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="nav" id="nav">
+  <a href="index.html#work" class="back">← Kishore Joseph</a>
+  <nav class="links">
+    <a href="#problem">Problem</a>
+    <a href="#approach">Approach</a>
+    <a href="#results">Results</a>
+    <a href="Kishore-Joseph-Resume.pdf" target="_blank" rel="noopener" class="keep">Résumé</a>
+  </nav>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero wrap">
+  <p class="kicker"><i></i> Case study · Enterprise product UX · Team project</p>
+  <h1>Archer IRM dashboard: from data overload to decisions</h1>
+  <p class="lede">Archer's risk dashboard showed everything at once, so risk officers struggled to see what mattered. Our design team rebuilt it around priority: the critical signals first, detail on demand, widgets people can arrange themselves, and accessibility from day one.</p>
+  <p class="team-note"><i></i><span>This was a team effort. I worked on it as part of the design team, alongside Product and Engineering. Where I say "we", I mean the team. Where I say "I", it is my own part.</span></p>
+  <div class="meta">
+    <div><span>My role</span><b>UX research &amp; UI design, from wireframe to final UI</b></div>
+    <div><span>Team</span><b>Archer design team, with Product &amp; Engineering</b></div>
+    <div><span>Product</span><b>Archer IRM, governance, risk &amp; compliance (GRC) platform</b></div>
+    <div><span>Timeline</span><b>2025 – 2026</b></div>
+  </div>
+  <figure class="cover ngd rv"><img src="images/ngd/dashboard-screen.webp" alt="The redesigned Archer executive dashboard with KPI cards, a net loss chart and a risk heat map" data-lb></figure>
+</section>
+
+<!-- SHORT VERSION -->
+<section class="wrap">
+  <div class="split rv">
+    <p class="label">The short version</p>
+    <div>
+      <p class="big">Enterprise users weren't short of data. They were short of priority. The legacy dashboard was dense, hard to customise and didn't adapt to smaller screens.</p>
+      <p class="muted">We restructured the dashboard into tiers, so key risk indicators and urgent alerts come first and trends sit one level down. We replaced a rigid layout with a drag-and-drop widget canvas and live editing, built accessibility into every component, and turned the widgets into a reusable library for engineering. My part was UX research and UI design: understanding how people used the dashboard, then taking screens from wireframes to final UI.</p>
+    </div>
+  </div>
+
+  <div class="stats rv">
+    <div class="stat dark"><b>+40%</b><span>customer NPS after the dashboard modernisation</span></div>
+    <div class="stat"><b>−30%</b><span>time-to-insight, as progressive disclosure surfaced the important data first</span></div>
+    <div class="stat"><b>12+</b><span>responsive dashboard modules shipped</span></div>
+    <div class="stat"><b>−25%</b><span>engineering handoff time with the reusable widget library</span></div>
+  </div>
+  <p class="muted" style="font-size:12.5px;margin-top:10px">Team results for the whole project, as published by the design lead. They are not mine alone.</p>
+  <div class="todo-box rv"><b>Check before interviews</b>Confirm you can speak to these four numbers (where they came from and how they were measured). If you can't, remove them or reword them as the team's reported results only. Delete this box when done.</div>
+</section>
+
+<!-- PROBLEM -->
+<section class="wrap" id="problem">
+  <div class="split rv">
+    <p class="label">Context</p>
+    <div class="body">
+      <p class="big">Archer IRM is a leading GRC platform. Risk, audit and compliance teams use its dashboards to track risks, controls and losses across large organisations.</p>
+      <p>The platform was powerful, but its dashboard had grown into a wall of charts. Executives and risk officers had to scan every panel to find the one number that needed action, and new users needed training just to set up a view. The result was "data fatigue": lots of information, very little insight.</p>
+    </div>
+  </div>
+
+  <h2 class="h2 rv" style="margin-top:clamp(50px,7vw,90px)">What the business needed</h2>
+  <div class="qs rv">
+    <div class="q"><small>01</small><h3>Keep customers from leaving</h3><p>Close the experience gap with modern competitors such as ServiceNow, where a dated UI was becoming a reason to switch.</p></div>
+    <div class="q"><small>02</small><h3>Make new users productive faster</h3><p>Lower the cost and time of training new risk officers, so they can read and act on the dashboard without help.</p></div>
+    <div class="q"><small>03</small><h3>Scale to very different customers</h3><p>Build a modular widget system flexible enough for each enterprise's own metrics, without bespoke work every time.</p></div>
+  </div>
+
+  <div class="g3 rv">
+    <figure><span class="tag">Before</span><div class="frame"><img src="images/ngd/legacy-audit.webp" alt="Legacy Archer audit management dashboard with 3D pie charts and dense panels" data-lb loading="lazy"></div><figcaption>Every panel competed for attention, and 3D charts made values hard to read.</figcaption></figure>
+    <figure><span class="tag">Before</span><div class="frame"><img src="images/ngd/legacy-dashboard-1.webp" alt="Legacy business continuity dashboard" data-lb loading="lazy"></div><figcaption>Dense layouts with low contrast and small labels.</figcaption></figure>
+    <figure><span class="tag">Before</span><div class="frame"><img src="images/ngd/legacy-dashboard-2.webp" alt="Legacy metrics dashboard with tables and charts" data-lb loading="lazy"></div><figcaption>Managing widgets meant working through tables and fixed panels.</figcaption></figure>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section class="wrap" id="approach">
+  <p class="label rv">What we did</p>
+  <h2 class="h2 rv">From grids to guidance</h2>
+
+  <div class="step rv">
+    <div class="n">01</div>
+    <div>
+      <h3>Show the signal first</h3>
+      <div class="body"><p>We reorganised the dashboard around progressive disclosure. Instead of showing every chart with equal weight, the top tier answers "what needs my attention now?", and deeper analysis opens only when someone asks for it.</p></div>
+      <div class="tiers">
+        <div class="tier dark"><small>Level 1</small><h4>The Pulse</h4><p>Critical KPIs and urgent risk alerts, visible at a glance: failed metrics, open risk projects, high risks.</p></div>
+        <div class="tier"><small>Level 2</small><h4>The Context</h4><p>Trends and comparisons over time, such as net loss by month and the residual risk heat map, for tracking how risk is moving.</p></div>
+      </div>
+      <p class="mine"><b>My part:</b> UX research into what users needed to see first, and UI design of the tiered layout from wireframes.</p>
+    </div>
+  </div>
+
+  <div class="step rv">
+    <div class="n">02</div>
+    <div>
+      <h3>Let people build their own view</h3>
+      <div class="body"><p>Different roles care about different numbers, so we replaced the fixed layout with a canvas. Users pick widgets from a searchable library (heat maps, area charts, donuts, trend lines, bar charts) and drag them onto their dashboard. Contextual menus keep editing one click away, so a task that used to need a support request became self-service.</p></div>
+      <figure><div class="frame narrow"><img src="images/ngd/widget-canvas.webp" alt="Add New Dashboard screen with a searchable widget library and a donut chart being dragged onto the canvas" data-lb loading="lazy"></div><figcaption>Widget library on the left, drag-and-drop canvas on the right.</figcaption></figure>
+      <p class="mine"><b>My part:</b> Wireframes and UI design for the widget library and the drag-and-drop canvas.</p>
+    </div>
+  </div>
+
+  <div class="step rv">
+    <div class="n">03</div>
+    <div>
+      <h3>Edit in real time, stay consistent</h3>
+      <div class="body"><p>Widgets can be renamed, resized and restyled live from a properties panel, so users see the result as they change it. Fixed size options (2×6, 3×9, 4×12) and chart variations (standard, rounded, stacked) keep every custom dashboard aligned to the same grid and visual language.</p></div>
+      <figure><div class="frame narrow"><img src="images/ngd/widget-properties.webp" alt="Widget properties panel with title, chart size options and chart variations next to a live area chart" data-lb loading="lazy"></div><figcaption>Live widget properties: size presets and chart variations instead of free-form styling.</figcaption></figure>
+      <p class="mine"><b>My part:</b> Wireframes and UI design for the widget editing and properties flow.</p>
+    </div>
+  </div>
+
+  <div class="step rv">
+    <div class="n">04</div>
+    <div>
+      <h3>Accessible and responsive from the start</h3>
+      <div class="body"><p>Accessibility was a requirement, not a final pass. The new components support full keyboard navigation, work with screen readers and offer high-contrast themes, so every risk officer, including people with visual impairments, can read and act on the data. The same widgets reflow for smaller screens, so key metrics are readable on a phone.</p></div>
+      <div class="pair">
+        <figure><span class="tag after">After</span><div class="frame"><img src="images/ngd/dashboard-after.webp" alt="Redesigned executive dashboard on a desktop monitor" data-lb loading="lazy"></div><figcaption>Executive dashboard: KPIs first, trends below.</figcaption></figure>
+        <figure><span class="tag after">After</span><div class="frame"><img src="images/ngd/mobile-after.webp" alt="Mobile dashboard showing a risk metrics donut, failed KRIs and control shortcuts" data-lb loading="lazy"></div><figcaption>The same widgets on mobile.</figcaption></figure>
+      </div>
+      <p class="mine"><b>My part:</b> UI design of the desktop and mobile layouts, from wireframes to final screens.</p>
+    </div>
+  </div>
+
+  <div class="step rv">
+    <div class="n">05</div>
+    <div>
+      <h3>Turn widgets into a system</h3>
+      <div class="body"><p>Rather than design each widget as a one-off, the team built a reusable, documented widget library. It gave the platform one design language and let engineering assemble new modules from existing parts, which cut handoff time. The design lead also ran workshops with Product and Engineering to weigh technical debt against user value and agree on priorities.</p></div>
+      <ul class="list">
+        <li><b>Reusable widget library</b><span>Shared components and chart styles, documented for designers and developers.</span></li>
+        <li><b>Layout templates</b><span>Predefined grids so custom dashboards still look consistent.</span></li>
+        <li><b>Cross-team workshops</b><span>Product, Engineering and Design agreed trade-offs together, led by the principal designer.</span></li>
+      </ul>
+      <p class="mine"><b>My part:</b> UI design of widgets that went into the shared library.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="wrap" id="results">
+  <p class="label rv">Results</p>
+  <h2 class="h2 rv">What changed</h2>
+  <div class="results rv">
+    <div class="res" style="background:#000;color:#fff"><b>Higher customer satisfaction</b><p style="color:#bbb">Customer NPS rose 40% after the new dashboard shipped, as reported for the project.</p></div>
+    <div class="res"><b>Faster to insight</b><p>Time-to-insight dropped 30%, because the most important numbers now come first.</p></div>
+    <div class="res"><b>12+ responsive modules</b><p>The platform caught up with what enterprise users expect from a modern product.</p></div>
+    <div class="res"><b>Quicker handoff</b><p>The widget library cut engineering handoff time by 25%.</p></div>
+    <div class="res"><b>Self-service dashboards</b><p>Users build and edit their own views instead of asking support to set them up.</p></div>
+    <div class="res"><b>Accessible by default</b><p>Keyboard, screen-reader and high-contrast support are built into the components.</p></div>
+  </div>
+</section>
+
+<!-- LEARNINGS -->
+<section class="wrap">
+  <p class="label rv">What I learned</p>
+  <div class="learn rv">
+    <div><b>Priority beats volume</b><p>In enterprise tools the hard part isn't showing data, it's deciding what not to show first. Hierarchy is the feature.</p></div>
+    <div><b>UX is a retention strategy</b><p>A clearer dashboard lowered the effort to get value from the product, which gave customers a reason to stay.</p></div>
+    <div><b>Ease of use drives satisfaction</b><p>Doing the research and then the wireframes showed me that customer satisfaction came from ease of use, not from more features. When a risk officer can find the number that needs action and set up their own view without asking support, they trust the whole product more.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="end rv">
+    <div><p class="muted" style="color:#999;margin-bottom:10px">Want the full walkthrough?</p><h2>Let's talk.</h2></div>
+    <div class="btns">
+      <a class="btn" href="mailto:kishorejoseph2019@gmail.com">kishorejoseph2019@gmail.com</a>
+      <a class="btn ghost" href="archer-irm-case-study.html">Archer website case study →</a>
+      <a class="btn ghost" href="index.html#cases">More case studies →</a>
+    </div>
+  </div>
+  <footer class="foot"><span>© 2026 Kishore Joseph</span><a href="index.html">Home</a><a href="https://in.linkedin.com/in/kishoredesigner" target="_blank" rel="noopener">LinkedIn</a><a href="#top" onclick="scrollTo({top:0});return false">Back to top ↑</a></footer>
+</section>
+</main>
+
+<div class="lb" id="lb" aria-hidden="true"><button id="lbClose" aria-label="Close">Close ✕</button><img id="lbImg" alt=""></div>
+<script>
+(function(){
+  var p=document.getElementById('progress'),nav=document.getElementById('nav');
+  function onScroll(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;p.style.width=(max>0?h.scrollTop/max*100:0)+'%';nav.classList.toggle('scrolled',h.scrollTop>10)}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});rv.forEach(function(el){io.observe(el)})}else{rv.forEach(function(el){el.classList.add('in')})}
+  var lb=document.getElementById('lb'),li=document.getElementById('lbImg');
+  function close(){lb.classList.remove('on');lb.setAttribute('aria-hidden','true');document.body.classList.remove('lock')}
+  document.querySelectorAll('img[data-lb]').forEach(function(img){img.addEventListener('click',function(){li.src=img.src;li.alt=img.alt;lb.classList.add('on');lb.setAttribute('aria-hidden','false');document.body.classList.add('lock')})});
+  lb.addEventListener('click',close);addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+})();
+</script>
+</body>
+</html>

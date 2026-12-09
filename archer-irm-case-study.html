@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archer IRM case study — Kishore Joseph</title>
+<meta name="description" content="How Kishore Joseph redesigned the Archer IRM website on Wix, built its design system and carried one visual language across the Archer ecosystem.">
+<link rel="icon" href="images/fav.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#000;--mute:#666;--soft:#a3a3a3;--card:#f6f6f6;--line:#e6e6e6;--r:16px;--gap:8px;--ease:cubic-bezier(.22,.8,.2,1);--accent:#0b2a6f;--pink:#e5317a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',-apple-system,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:#000;color:#fff}
+.progress{position:fixed;left:0;top:0;height:2px;width:0;background:#000;z-index:100}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;font-size:13px;font-weight:500;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.scrolled{border-color:var(--line)}
+.nav a{text-decoration:none}
+.nav .links{display:flex;gap:16px}
+.nav .links a:hover,.nav .back:hover{text-decoration:underline;text-underline-offset:3px}
+
+.wrap{max-width:1240px;margin:0 auto;padding-left:20px;padding-right:20px}
+section{padding:clamp(56px,8vw,110px) 0 0}
+
+/* hero */
+.hero{padding-top:clamp(110px,14vw,170px)}
+.kicker{font-size:13px;color:var(--mute);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--pink);display:inline-block}
+.hero h1{font-size:clamp(38px,7vw,96px);font-weight:600;letter-spacing:-.05em;line-height:.98;margin:16px 0 26px;max-width:15ch}
+.hero .lede{font-size:clamp(18px,2vw,24px);line-height:1.4;letter-spacing:-.015em;max-width:780px;color:#222}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;border-top:1px solid var(--line);margin-top:40px;padding-top:16px}
+.meta span{display:block;color:var(--soft);font-size:12px}
+.meta b{font-weight:500;font-size:14px}
+.cover{margin-top:40px;border-radius:var(--r);overflow:hidden;background:linear-gradient(135deg,#eaf4fd,#d6ebfb);padding:clamp(14px,3vw,40px)}
+.cover img{border-radius:10px;box-shadow:0 20px 60px rgba(11,42,111,.18)}
+
+/* text blocks */
+.label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:12px}
+.split{display:grid;grid-template-columns:1fr 1.6fr;gap:40px}
+.split h2,.h2{font-size:clamp(28px,4vw,52px);font-weight:600;letter-spacing:-.04em;line-height:1.02}
+.big{font-size:clamp(18px,2vw,25px);line-height:1.4;letter-spacing:-.015em;font-weight:500}
+.body p+p,.big+p{margin-top:14px}
+.body p,.muted{color:#444}
+.muted{color:var(--mute)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);margin-top:28px}
+.stat{background:var(--card);border-radius:var(--r);padding:26px 22px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between}
+.stat.dark{background:#000;color:#fff}
+.stat b{font-size:clamp(40px,5vw,68px);font-weight:600;letter-spacing:-.05em;line-height:1}
+.stat span{font-size:13.5px;color:var(--mute);margin-top:14px}
+.stat.dark span{color:#bbb}
+
+/* challenge questions */
+.qs{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin-top:28px}
+.q{background:var(--card);border-radius:var(--r);padding:24px}
+.q small{font-size:12px;color:var(--soft);font-weight:600}
+.q h3{font-size:18px;letter-spacing:-.02em;line-height:1.3;margin:8px 0 10px}
+.q p{font-size:14px;color:var(--mute)}
+
+/* process */
+.step{display:grid;grid-template-columns:120px 1fr;gap:28px;padding:44px 0;border-top:1px solid var(--line)}
+.step:first-of-type{border-top:0}
+.step .n{font-size:clamp(40px,5vw,64px);font-weight:600;letter-spacing:-.05em;line-height:1;color:#d4d4d4}
+.step h3{font-size:clamp(22px,2.6vw,32px);letter-spacing:-.03em;line-height:1.1;margin-bottom:12px}
+.step .body{max-width:760px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.chips span{font-size:12.5px;background:var(--card);border-radius:999px;padding:6px 12px}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);margin-top:20px}
+.col{background:var(--card);border-radius:12px;padding:16px}
+.col b{display:block;font-size:13.5px;margin-bottom:6px}
+.col ul{list-style:none;font-size:13px;color:var(--mute)}
+.col li+li{margin-top:4px}
+.list{list-style:none;margin-top:16px;border-top:1px solid var(--line)}
+.list li{display:grid;grid-template-columns:200px 1fr;gap:18px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.list li b{font-weight:600}
+.list li span{color:var(--mute)}
+
+/* figures */
+figure{margin-top:24px}
+figure .frame{background:var(--card);border-radius:var(--r);padding:clamp(10px,2vw,24px);overflow:hidden}
+figure img{border-radius:8px;cursor:zoom-in;width:100%}
+figcaption{font-size:12.5px;color:var(--mute);margin-top:10px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin-top:24px}
+.ba figure{margin-top:0}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:#fff;margin-bottom:10px}
+.tag.after{background:#000;color:#fff}
+
+/* decisions */
+.decisions{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--gap);margin-top:28px}
+.dec{border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.dec h3{font-size:18px;letter-spacing:-.02em;margin-bottom:10px}
+.dec p{font-size:14px;color:#444}
+.dec .why{margin-top:12px;font-size:13px;color:var(--mute);border-top:1px dashed var(--line);padding-top:10px}
+.dec .why b{color:#000;font-weight:600}
+
+/* results */
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin-top:28px}
+.res{background:var(--card);border-radius:var(--r);padding:24px}
+.res b{display:block;font-size:17px;letter-spacing:-.02em;margin-bottom:8px}
+.res p{font-size:14px;color:var(--mute)}
+
+/* placeholder for the owner to fill in (remove class when done) */
+.todo{background:#fff3b0;border:1px dashed #d4a800;border-radius:6px;padding:1px 6px;font-size:.9em;color:#5c4a00}
+.todo-box{background:#fffbe6;border:1px dashed #d4a800;border-radius:var(--r);padding:20px;margin-top:var(--gap);color:#5c4a00;font-size:14px}
+.todo-box b{display:block;margin-bottom:6px}
+
+/* learnings */
+.learn{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:28px}
+.learn b{display:block;font-size:18px;letter-spacing:-.02em;margin-bottom:8px}
+.learn p{font-size:14px;color:#444}
+
+/* end */
+.end{margin:clamp(70px,9vw,120px) 0 8px;background:#000;color:#fff;border-radius:var(--r);padding:clamp(28px,5vw,60px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.end h2{font-size:clamp(30px,5vw,64px);font-weight:600;letter-spacing:-.045em;line-height:1}
+.end .btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;font-weight:500;padding:12px 18px;border-radius:999px;background:#fff;color:#000}
+.btn.ghost{background:transparent;color:#fff;border:1px solid #444}
+.foot{display:flex;justify-content:space-between;padding:18px 0 14px;font-size:12px;color:var(--mute);gap:14px;flex-wrap:wrap}
+.foot a{text-decoration:none}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;padding:4vw;opacity:0;pointer-events:none;transition:opacity .3s}
+.lb.on{opacity:1;pointer-events:auto}
+.lb img{max-width:100%;max-height:88vh;border-radius:8px;cursor:zoom-out}
+.lb button{position:absolute;top:14px;right:16px;color:#fff;font-size:14px}
+body.lock{overflow:hidden}
+
+/* responsive */
+@media (max-width:1000px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .cols{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:760px){
+  body{font-size:14.5px}
+  .wrap{padding-left:14px;padding-right:14px}
+  .hero{padding-top:84px}
+  .nav .links a:not(.keep){display:none}
+  .meta{grid-template-columns:repeat(2,1fr)}
+  .split{grid-template-columns:1fr;gap:16px}
+  .qs,.results,.learn,.decisions{grid-template-columns:1fr}
+  .step{grid-template-columns:1fr;gap:10px;padding:34px 0}
+  .ba{grid-template-columns:1fr}
+  .list li{grid-template-columns:1fr;gap:2px}
+  .stat{min-height:150px}
+}
+@media (max-width:420px){.stats,.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="nav" id="nav">
+  <a href="index.html#work" class="back">← Kishore Joseph</a>
+  <nav class="links">
+    <a href="#process">Process</a>
+    <a href="#decisions">Decisions</a>
+    <a href="#results">Results</a>
+    <a href="Kishore-Joseph-Resume.pdf" target="_blank" rel="noopener" class="keep">Résumé</a>
+  </nav>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero wrap">
+  <p class="kicker"><i></i> Case study · Website, design system &amp; ecosystem</p>
+  <h1>Archer IRM: one brand, built to last</h1>
+  <p class="lede">I redesigned the Archer IRM website, first on Wix with custom code and then on WordPress as a more sales-focused site. Along the way I created the design system and carried the same visual language into the Community portal, Archer Evolv and marketing assets, so every Archer surface feels like the same product.</p>
+  <div class="meta">
+    <div><span>Role</span><b>Senior UI/UX Designer</b></div>
+    <div><span>Company</span><b>Trantor Technologies, for Archer IRM (Marketing team)</b></div>
+    <div><span>Timeline</span><b>Jul 2024 – Present</b></div>
+    <div><span>Tools</span><b>Figma, Wix Velo, WordPress, HTML/CSS, JavaScript</b></div>
+  </div>
+  <figure class="cover rv"><img src="images/archer/site-after.webp" alt="The redesigned Archer IRM homepage and inner pages" data-lb></figure>
+</section>
+
+<!-- SHORT VERSION -->
+<section class="wrap">
+  <div class="split rv">
+    <p class="label">The short version</p>
+    <div>
+      <p class="big">Archer sells complex risk and compliance software to large enterprises. Its website, community portal, product pages and event pages each looked different, and the marketing team had no shared rules for design.</p>
+      <p class="muted">I started with questions and a design audit against Archer and four benchmark sites. I set clear goals and an accessibility baseline, and built a website design system. I then designed and shipped the new site on Wix with Velo custom code. After that I applied the same system to the Archer Community and helped on Archer Evolv. When Wix became the bottleneck, the site moved to WordPress and I reshaped it around demo requests and sales. Finally, I presented the gaps I found to leadership and proposed how the team should grow.</p>
+    </div>
+  </div>
+
+  <div class="stats rv">
+    <div class="stat dark"><b>66%</b><span>sales growth rate over two years after launch, up from 30%, as reported by Archer's growth team</span></div>
+    <div class="stat"><b>5</b><span>sites in the design audit: Archer, Stripe, Lemon Squeezy, IBM OpenPages and OneTrust</span></div>
+    <div class="stat"><b>17</b><span>sections in the website brand guidance, from colour and type to footer and icons</span></div>
+    <div class="stat"><b>11</b><span>accessibility checks set as requirements before design started</span></div>
+  </div>
+  <p class="muted" style="font-size:12.5px;margin-top:10px">Archer's sales growth rate rose from 30% to 66% over the two years after the new website launched, as reported by Archer's growth team. Sales growth has many drivers; the website was one of them.</p>
+</section>
+
+<!-- CONTEXT + CHALLENGE -->
+<section class="wrap">
+  <div class="split rv">
+    <p class="label">Context</p>
+    <div class="body">
+      <p class="big">Archer is an integrated risk management (GRC) platform. Its buyers are risk, audit and compliance leaders who need to trust a vendor before they ask for a demo.</p>
+      <p>I joined through Trantor Technologies as the designer in Archer's Marketing team. I owned website design and implementation, the design system, developer handoff, responsive design and marketing assets. I also worked with the Community team on branding and with the product team on Archer Evolv.</p>
+    </div>
+  </div>
+
+  <h2 class="h2 rv" style="margin-top:clamp(50px,7vw,90px)">The challenge</h2>
+  <div class="qs rv">
+    <div class="q"><small>01</small><h3>How do we make one complex platform easy to understand?</h3><p>The old site had dense sections and a generic hero. Visitors had to work to see what each product did and why it was valuable.</p></div>
+    <div class="q"><small>02</small><h3>How do we make every Archer surface feel like one brand?</h3><p>The website, Community, Archer Exchange, the Summit page and social posts all used different layouts, colours and styles.</p></div>
+    <div class="q"><small>03</small><h3>How do we ship fast on Wix without boxing ourselves in?</h3><p>Wix let marketing move quickly, but it limits templates, integrations and media-heavy pages, and there was little developer support.</p></div>
+  </div>
+  <div class="ba rv">
+    <figure><div class="frame"><img src="images/archer/problem-platforms.webp" alt="Archer website and Archer Community side by side, showing different visual styles" data-lb loading="lazy"></div><figcaption>Website vs. Community: two different visual languages for the same brand.</figcaption></figure>
+    <figure><div class="frame"><img src="images/archer/problem-platforms-2.webp" alt="Archer Exchange and Archer Summit pages with their own separate styles" data-lb loading="lazy"></div><figcaption>Archer Exchange and the Summit page added two more styles.</figcaption></figure>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="wrap" id="process">
+  <p class="label rv">What I did</p>
+  <h2 class="h2 rv">Process</h2>
+
+  <div class="step rv">
+    <div class="n">01</div>
+    <div>
+      <h3>Start with questions, not pixels</h3>
+      <div class="body"><p>Before I designed anything, I listed what I needed to know and who I needed to work with. I asked whether we had heatmaps or analytics on the current site, whether the UX and CX teams had insights, what new content was coming, whether we wanted interactions, and whether we should keep a design system for the website.</p>
+      <p>I also captured ideas for new users: free trials for products like Archer Engage, Insight and Exchange, a scheduled demo feature, an FAQ section and highlighting mobile apps.</p></div>
+      <div class="cols">
+        <div class="col"><b>Plan</b><ul><li>Timeline, milestones, deliverables</li><li>Who I work with</li><li>Need for interactive prototypes</li></ul></div>
+        <div class="col"><b>Design</b><ul><li>High-fidelity design</li><li>Design consistency</li><li>Accessibility</li></ul></div>
+        <div class="col"><b>Build &amp; test</b><ul><li>Work with dev on responsiveness</li><li>Usability testing</li><li>Browser compatibility</li></ul></div>
+        <div class="col"><b>Launch &amp; improve</b><ul><li>Feedback from real users</li><li>Document the design guide</li><li>Continuous improvement</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step rv">
+    <div class="n">02</div>
+    <div>
+      <h3>Audit the current site against strong benchmarks</h3>
+      <div class="body"><p>I broke the Archer homepage into sections (header, features, news and events, platform types and testimonials) and compared each one with Stripe, Lemon Squeezy, IBM OpenPages and OneTrust. I picked two GRC competitors and two SaaS sites known for clear product storytelling.</p>
+      <p>Three patterns stood out in the best examples. They showed the actual product dashboard, including mobile, with large readable text and one clear call to action. They used proof (clients, analyst recognition) to build trust. And they explained both what a feature does and why it is valuable.</p></div>
+      <figure><div class="frame"><img src="images/archer/design-audit.webp" alt="Design audit board comparing Archer's homepage sections with Stripe, Lemon Squeezy, IBM OpenPages and OneTrust" data-lb loading="lazy"></div><figcaption>Section-by-section audit board. Click to enlarge.</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="step rv">
+    <div class="n">03</div>
+    <div>
+      <h3>Define success and an accessibility baseline</h3>
+      <div class="body"><p>We agreed the redesign had to deliver four outcomes: a higher conversion rate and more sales, a lower bounce rate, better aesthetics and usability, and accessibility. I wrote accessibility in as a requirement from the start, not as a final check.</p></div>
+      <div class="chips">
+        <span>Accessible colour contrast</span><span>Readable fonts</span><span>Consistent navigation</span><span>Keyboard accessibility</span><span>Alt text for images</span><span>Clear visual hierarchy</span><span>Consistent layouts</span><span>Form accessibility</span><span>Interactive elements</span><span>Responsive design</span><span>ARIA landmarks and roles</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="step rv">
+    <div class="n">04</div>
+    <div>
+      <h3>Build the website design system</h3>
+      <div class="body"><p>To keep the brand consistent across many pages and people, I built a website design system in Figma for designers and developers. The <b>Website Brand Guidance</b> (March 2025) has 17 sections: colours, typography (Mulish), shadow and elevation, spacing, buttons, card layouts, logo, screenshots, dropdowns, lifestyle photography, header navigation, patterns, client logos, video, banners, footer and icons.</p></div>
+      <div class="ba">
+        <figure><div class="frame"><img src="images/archer/design-system.webp" alt="Archer Website Brand Guidance cover with logos, colours and typography pages" data-lb loading="lazy"></div><figcaption>Website Brand Guidance in Figma.</figcaption></figure>
+        <figure><div class="frame"><img src="images/archer/components.webp" alt="Key components: colour system, typography scale and button states" data-lb loading="lazy"></div><figcaption>Core tokens and components: colour system, type scale, button states.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="step rv">
+    <div class="n">05</div>
+    <div>
+      <h3>Redesign and build the website on Wix</h3>
+      <div class="body"><p>I redesigned the pages and implemented them myself on Wix. I used Velo custom code and reusable components where the editor alone was not enough, for example dynamic datasets with pagination and custom navigation panels. That way marketing could publish without waiting on a development queue.</p>
+      <p>The new homepage leads with the product and a clear message ("The future of compliance &amp; risk management is here"). It shows real dashboard UI and puts analyst recognition from Gartner, Forrester and Verdantix up front as proof.</p></div>
+      <div class="ba">
+        <figure><span class="tag">Before</span><div class="frame"><img src="images/archer/site-before.webp" alt="The previous Archer homepage" data-lb loading="lazy"></div></figure>
+        <figure><span class="tag after">After</span><div class="frame"><img src="images/archer/site-after.webp" alt="The redesigned Archer homepage" data-lb loading="lazy"></div></figure>
+      </div>
+      <figure><div class="frame"><img src="images/archer/wix-velo.webp" alt="Wix editor with Velo page code for the Archer site" data-lb loading="lazy"></div><figcaption>Custom Velo code in the Wix editor for archerirm.com.</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="step rv">
+    <div class="n">06</div>
+    <div>
+      <h3>Extend the system to the wider ecosystem</h3>
+      <div class="body"><p><b>Archer Community.</b> I worked with the Community team on branding and redesigned the community pages. The new help hub starts with a search ("How can we help?"). It splits Community and myArcher support into two clear paths and surfaces popular tasks like resetting a password or submitting a request. I implemented it by editing the theme templates with vanilla JavaScript and CSS.</p></div>
+      <div class="ba">
+        <figure><span class="tag">Before</span><div class="frame"><img src="images/archer/community-before.webp" alt="Previous Archer Community homepage and licence activation page" data-lb loading="lazy"></div></figure>
+        <figure><span class="tag after">After</span><div class="frame"><img src="images/archer/community-after.webp" alt="Redesigned Archer Community support hub" data-lb loading="lazy"></div></figure>
+      </div>
+      <div class="body" style="margin-top:28px"><p><b>Archer Evolv.</b> I worked with the product designer on version 1 of Archer Evolv, an AI-powered simulation product, and focused on interactions and button animations.</p></div>
+      <figure><div class="frame"><img src="images/archer/evolv.webp" alt="Archer Evolv simulation screens" data-lb loading="lazy"></div></figure>
+      <div class="body" style="margin-top:28px"><p><b>Marketing assets.</b> I made PowerPoint templates, email templates, banners and product icons in the same visual language, so sales and marketing material matched the site.</p></div>
+      <div class="ba">
+        <figure><div class="frame"><img src="images/archer/marketing.webp" alt="Archer PowerPoint and email templates" data-lb loading="lazy"></div></figure>
+        <figure><div class="frame"><img src="images/archer/banners-icons.webp" alt="Archer banners and product icons" data-lb loading="lazy"></div></figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="step rv">
+    <div class="n">07</div>
+    <div>
+      <h3>Product UI heuristic review</h3>
+      <div class="body"><p>For Archer's next-generation product UI, we ran a heuristic evaluation and logged issues directly on the screens. <span class="todo">Say what you did in this review: led it, ran it with the team, or contributed findings.</span></p>
+      <p>The findings fell into four groups:</p></div>
+      <ul class="list">
+        <li><b>Visual consistency</b><span>Inconsistent font sizes, tooltips, hover colours, input spacing and divider strokes.</span></li>
+        <li><b>Layout &amp; overflow</b><span>Overlapping text, missing horizontal scroll in modals and value lists, unused white space, misaligned icons and asterisks.</span></li>
+        <li><b>Hidden information</b><span>Grid text didn't wrap, so data was hidden until users resized the column. Raw HTML code showed inside info tooltips.</span></li>
+        <li><b>Flow &amp; feedback</b><span>The guided tour showed a step for a panel the user couldn't access. "Remove" looked final but only lasted until the page was refreshed.</span></li>
+      </ul>
+      <figure><div class="frame"><img src="images/archer/heuristic-board.webp" alt="Heuristic evaluation board with annotated issues on Archer product screens" data-lb loading="lazy"></div><figcaption>Annotated observations board.</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="step rv">
+    <div class="n">08</div>
+    <div>
+      <h3>Phase 2: from Wix to WordPress, built for sales</h3>
+      <div class="body"><p>Wix got the redesign live quickly, but the limits I had documented (third-party integrations, template flexibility, page speed with media) began to slow marketing down. The site moved to WordPress, and I used the move to make the website more sales-focused. Our social media and email campaigns send traffic to the site, so its job is to turn those visits into demo requests and sales conversations. <span class="todo">Add your exact part in the migration, e.g. designed the WordPress templates, worked with which developers, how many pages moved.</span></p></div>
+      <figure><div class="frame"><img src="images/archer/wp-home.webp" alt="The current Archer homepage on WordPress, with See a Demo in the announcement bar and the main navigation" data-lb loading="lazy"></div><figcaption>archerirm.com today, on WordPress. "See a Demo" sits in both the announcement bar and the main navigation.</figcaption></figure>
+      <ul class="list">
+        <li><b>Sales-first structure</b><span>The product dashboard is shown up front, and the main sections end in a demo call to action. The current homepage has 7 "See a Demo" or "Request a Demo" links, and all of them lead to the same Request a Demo page.</span></li>
+        <li><b>Faster demo &amp; sales path</b><span>I made Request a Demo and Contact Sales faster to reach and quicker to complete. The demo page is a single short form (name, work email, phone, company, country, title), with customer logos and analyst recognition alongside it to reassure buyers at the moment they decide.</span></li>
+        <li><b>Events that feed the site</b><span>I pushed for events to live on the main website (Resources → Events) instead of a separate page with its own style, so event visitors land where they can explore the product and request a demo.</span></li>
+        <li><b>Web and mobile</b><span>As the UI/UX designer, I made sure every template works well on desktop and mobile. On phones, "See a Demo" stays at the top of the page and the demo form fits a single column with large touch targets.</span></li>
+      </ul>
+      <div class="ba">
+        <figure><div class="frame"><img src="images/archer/wp-dashboard.webp" alt="Homepage section showing the product dashboard next to a Request a Demo button" data-lb loading="lazy"></div><figcaption>Product dashboard shown next to Request a Demo.</figcaption></figure>
+        <figure><div class="frame"><img src="images/archer/wp-demo.webp" alt="Request a Demo page with a short form and proof points" data-lb loading="lazy"></div><figcaption>One short Request a Demo form, with proof beside it.</figcaption></figure>
+      </div>
+      <div class="ba">
+        <figure><div class="frame"><img src="images/archer/wp-mobile.webp" alt="Archer homepage and Request a Demo form on a phone" data-lb loading="lazy"></div><figcaption>Homepage and demo form on mobile.</figcaption></figure>
+        <figure><div class="frame"><img src="images/archer/wp-events.webp" alt="Events listing on the Archer website featuring Archer Summit 2026" data-lb loading="lazy"></div><figcaption>Events, including Archer Summit, now live on the main site.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KEY DECISIONS -->
+<section class="wrap" id="decisions">
+  <p class="label rv">Key decisions</p>
+  <h2 class="h2 rv">Trade-offs I made</h2>
+  <div class="decisions rv">
+    <div class="dec"><h3>Design system before more pages</h3><p>I built the brand guidance and components early, before designing more pages one at a time.</p><p class="why"><b>Why:</b> several teams and platforms were producing Archer designs. Without shared rules, each new page would add one more style.</p></div>
+    <div class="dec"><h3>Ship on Wix with custom code</h3><p>I built the site on Wix and added Velo code instead of waiting for a custom build.</p><p class="why"><b>Why:</b> marketing needed to publish without a dev queue. I documented the platform's limits (template flexibility, integrations, media-heavy page speed) so the trade-off was clear for future decisions.</p></div>
+    <div class="dec"><h3>Benchmark beyond GRC competitors</h3><p>I compared Archer with Stripe and Lemon Squeezy as well as IBM OpenPages and OneTrust.</p><p class="why"><b>Why:</b> competitors show what's expected in the category. The best SaaS sites show how to explain a complex product simply.</p></div>
+    <div class="dec"><h3>Accessibility as a requirement</h3><p>Eleven accessibility checks were part of the brief from the planning phase.</p><p class="why"><b>Why:</b> enterprise and public-sector buyers expect it, and fixing it after launch costs far more than designing for it.</p></div>
+  </div>
+  <div class="decisions rv" style="margin-top:var(--gap)">
+    <div class="dec"><h3>Move to WordPress when Wix became the limit</h3><p>Once the brand and system were in place, the site moved from Wix to WordPress.</p><p class="why"><b>Why:</b> the limits I had documented on Wix started to cost the business. WordPress gave marketing the flexibility to build sales-focused pages and connect the tools behind the demo and sales flows.</p></div>
+    <div class="dec"><h3>Send every channel to the website</h3><p>Social media, email campaigns and events all point people to archerirm.com, where demo and sales calls to action are always close by.</p><p class="why"><b>Why:</b> one destination makes the path to a sales conversation short and consistent, wherever a visitor comes from.</p></div>
+  </div>
+  <figure class="rv"><div class="frame"><img src="images/archer/wix-limits.webp" alt="Table of Wix limitations: template flexibility, site transferability, third-party apps, monetization, store navigation, page speed with media" data-lb loading="lazy"></div><figcaption>The Wix limitations I documented for stakeholders.</figcaption></figure>
+</section>
+
+<!-- RESULTS -->
+<section class="wrap" id="results">
+  <p class="label rv">Results</p>
+  <h2 class="h2 rv">What changed</h2>
+  <div class="results rv">
+    <div class="res"><b>A sales-focused website</b><p>The site is live at <a href="https://www.archerirm.com" target="_blank" rel="noopener">archerirm.com</a>, now on WordPress, with demo and sales calls to action throughout and a faster path to request a demo.</p></div>
+    <div class="res"><b>One shared design language</b><p>The Website Brand Guidance gives designers and developers one source for colour, type, components and imagery.</p></div>
+    <div class="res"><b>Consistent ecosystem</b><p>The Community portal, Archer Evolv, marketing templates and the events pages now follow the same visual system as the website.</p></div>
+    <div class="res" style="background:#000;color:#fff"><b>66% sales growth</b><p style="color:#bbb">Sales growth rate rose from 30% to 66% over the two years after the new website launched, as reported by Archer's growth team.</p></div>
+    <div class="res"><b>Team scaling proposal</b><p>I presented my contributions and the remaining gaps to leadership. I proposed a graphic designer for social media, a UI developer for the website and a content designer for content-driven pages.</p></div>
+    <div class="res"><b>Clear next problems</b><p>I named the process gaps that slowed delivery: no wireframe approval step, design feedback given as direct instructions, and too little developer capacity.</p></div>
+  </div>
+  <div class="todo-box rv"><b>To fill in before sharing</b>Add any numbers you can back up: launch date, bounce rate or conversion change, demo requests, page speed, usability test findings, or how many pages and components you shipped. Remove this box once it's done.</div>
+</section>
+
+<!-- LEARNINGS -->
+<section class="wrap">
+  <p class="label rv">What I learned</p>
+  <div class="learn rv">
+    <div><b>Systems scale design, people don't</b><p>As the only designer serving several teams, the design system was the only way to keep quality consistent. It matters more than any single page.</p></div>
+    <div><b>Owning the build changes the design</b><p>Implementing on Wix and then WordPress meant I designed within real constraints. It also helped me explain those constraints to stakeholders with evidence instead of opinion.</p></div>
+    <div><b>Process is part of the design</b><p>The biggest risks were not visual. They were missing approvals, unclear feedback and no dev support. Naming them, and proposing roles to fix them, was as valuable as the screens.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="end rv">
+    <div><p class="muted" style="color:#999;margin-bottom:10px">Want the full walkthrough?</p><h2>Let's talk.</h2></div>
+    <div class="btns">
+      <a class="btn" href="mailto:kishorejoseph2019@gmail.com">kishorejoseph2019@gmail.com</a>
+      <a class="btn ghost" href="index.html#cases">More case studies →</a>
+    </div>
+  </div>
+  <footer class="foot"><span>© 2026 Kishore Joseph</span><a href="index.html">Home</a><a href="https://in.linkedin.com/in/kishoredesigner" target="_blank" rel="noopener">LinkedIn</a><a href="#top" onclick="scrollTo({top:0});return false">Back to top ↑</a></footer>
+</section>
+</main>
+
+<div class="lb" id="lb" aria-hidden="true"><button id="lbClose" aria-label="Close">Close ✕</button><img id="lbImg" alt=""></div>
+
+<script>
+(function(){
+  var p=document.getElementById('progress'),nav=document.getElementById('nav');
+  function onScroll(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;p.style.width=(max>0?h.scrollTop/max*100:0)+'%';nav.classList.toggle('scrolled',h.scrollTop>10)}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});rv.forEach(function(el){io.observe(el)})}else{rv.forEach(function(el){el.classList.add('in')})}
+  var lb=document.getElementById('lb'),li=document.getElementById('lbImg');
+  function close(){lb.classList.remove('on');lb.setAttribute('aria-hidden','true');document.body.classList.remove('lock')}
+  document.querySelectorAll('img[data-lb]').forEach(function(img){img.addEventListener('click',function(){li.src=img.src;li.alt=img.alt;lb.classList.add('on');lb.setAttribute('aria-hidden','false');document.body.classList.add('lock')})});
+  lb.addEventListener('click',close);addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+})();
+</script>
+</body>
+</html>
